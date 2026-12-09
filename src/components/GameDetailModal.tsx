@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Gamepad2 } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Game } from '../types/game';
 import { formatTZS, formatUSD } from '../utils/date';
 import { REGISTRATION_URL, REGISTRATION_FEE_TZS } from '../data/games';
@@ -8,14 +8,12 @@ interface GameDetailModalProps {
   game: Game | null;
   exchangeRate: number;
   onClose: () => void;
-  onOpenRegistration: () => void;
 }
 
 export const GameDetailModal: React.FC<GameDetailModalProps> = ({
   game,
   exchangeRate,
-  onClose,
-  onOpenRegistration,
+  onClose
 }) => {
   const [imageError, setImageError] = useState(false);
 
@@ -91,17 +89,15 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
           </div>
         </div>
 
-        {/* Requested Prominent Button */}
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            onOpenRegistration();
-          }}
+        {/* Direct Tenomixx Registration Button */}
+        <a
+          href={REGISTRATION_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm text-white bg-gradient-to-r from-[#ff007a] via-[#e6006c] to-[#7928ca] hover:from-[#ff1a8c] hover:to-[#9333ea] shadow-[0_0_25px_rgba(255,0,122,0.5)] transition-all transform active:scale-95 cursor-pointer tracking-wide"
         >
           <span>↗ Gusa hapa fungua account yako</span>
-        </button>
+        </a>
 
       </div>
 

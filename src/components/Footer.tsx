@@ -2,12 +2,7 @@ import React from 'react';
 import { Gamepad2 } from 'lucide-react';
 import { REGISTRATION_URL, CUSTOMER_CARE_SMS_URL, CUSTOMER_CARE_PHONE, WHATSAPP_CHANNEL_URL } from '../data/games';
 
-interface FooterProps {
-  onOpenRegistration?: () => void;
-  onOpenAdmin?: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenRegistration, onOpenAdmin }) => {
+export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#02050e] text-slate-400 border-t border-cyan-500/20 py-8 mb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3.5">
@@ -31,24 +26,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenRegistration, onOpenAdmin 
 
         {/* Links including Customer Care SMS and Channel */}
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs text-slate-400">
-          {onOpenRegistration ? (
-            <button
-              type="button"
-              onClick={onOpenRegistration}
-              className="hover:text-[#00f0ff] transition-colors cursor-pointer"
-            >
-              Activate Account (TSh 13,500)
-            </button>
-          ) : (
-            <a
-              href={REGISTRATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#00f0ff] transition-colors"
-            >
-              Activate Account (TSh 13,500)
-            </a>
-          )}
+          <a
+            href={REGISTRATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#00f0ff] transition-colors"
+          >
+            Activate Account (TSh 13,500)
+          </a>
           <span>·</span>
           <a
             href={CUSTOMER_CARE_SMS_URL}
@@ -67,20 +52,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenRegistration, onOpenAdmin 
           </a>
         </div>
 
-        <div className="text-[11px] text-slate-600 font-mono flex items-center justify-center gap-2">
-          <span>© {new Date().getFullYear()} TENO PLAY. All rights reserved.</span>
-          {onOpenAdmin && (
-            <>
-              <span>·</span>
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="text-slate-600 hover:text-slate-400 transition-colors cursor-pointer"
-              >
-                Admin
-              </button>
-            </>
-          )}
+        <div className="text-[11px] text-slate-600 font-mono">
+          © {new Date().getFullYear()} TENO PLAY. All rights reserved.
         </div>
 
       </div>

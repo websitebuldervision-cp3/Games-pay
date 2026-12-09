@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Download, CheckCircle, ArrowDown, TrendingUp } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import type { WelcomeBonusState } from '../utils/welcomeBonus';
+import { formatTZS } from '../utils/date';
 
 interface HeroProps {
   onOpenWithdraw: () => void;
+  bonusState: WelcomeBonusState;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenWithdraw }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenWithdraw, bonusState }) => {
   const { isInstalled, install } = usePWAInstall();
   const [downloadState, setDownloadState] = useState<'idle' | 'downloading' | 'completed'>('idle');
   const [shortDate, setShortDate] = useState('');
@@ -155,13 +158,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWithdraw }) => {
         </div>
 
         {/* 2. BALANCE Card */}
-        <div className="h-full min-w-0 rounded-[16px] bg-[linear-gradient(135deg,#00BFFF,#007BFF)] py-2.5 px-1.5 sm:p-3.5 flex flex-col items-center justify-between gap-1.5 text-white shadow-md">
+        <div className="h-full min-w-0 rounded-[16px] bg-[linear-gradient(135deg,#00BFFF,#007BFF)] py-2.5 px-1.5 sm:p-3.5 flex flex-col items-center justify-between gap-1 text-white shadow-md">
           <div className="flex flex-col items-center">
             <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-white whitespace-nowrap">
               BALANCE
             </div>
             <div className="text-xs sm:text-base font-extrabold text-white font-mono tabular-nums mt-0.5 whitespace-nowrap">
-              TZS 0
+              TZS {formatTZS(bonusState.amountTZS)}
+            </div>
+            <div className="text-[9px] sm:text-[11px] font-bold text-white/95 whitespace-nowrap">
+              GB {bonusState.dataGB} · {bonusState.status}
             </div>
           </div>
           <button
