@@ -8,12 +8,14 @@ interface GameDetailModalProps {
   game: Game | null;
   exchangeRate: number;
   onClose: () => void;
+  onOpenRegistration: () => void;
 }
 
 export const GameDetailModal: React.FC<GameDetailModalProps> = ({
   game,
   exchangeRate,
-  onClose
+  onClose,
+  onOpenRegistration,
 }) => {
   const [imageError, setImageError] = useState(false);
 
@@ -90,14 +92,16 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
         </div>
 
         {/* Requested Prominent Button */}
-        <a
-          href={REGISTRATION_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onOpenRegistration();
+          }}
           className="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm text-white bg-gradient-to-r from-[#ff007a] via-[#e6006c] to-[#7928ca] hover:from-[#ff1a8c] hover:to-[#9333ea] shadow-[0_0_25px_rgba(255,0,122,0.5)] transition-all transform active:scale-95 cursor-pointer tracking-wide"
         >
           <span>↗ Gusa hapa fungua account yako</span>
-        </a>
+        </button>
 
       </div>
 
