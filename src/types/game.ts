@@ -12,6 +12,9 @@ export interface Game {
   name: string;
   category: GameCategory;
   rewardUSD: number;
+  rewardTZS: number;
+  durationMinutes: number;
+  durationLabel: string;
   image: string;
   description: string;
   conditions: string;

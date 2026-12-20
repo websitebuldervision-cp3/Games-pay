@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Gamepad2, Play } from 'lucide-react';
+import { Gamepad2, Play, Clock } from 'lucide-react';
 import { Game } from '../types/game';
 import { formatTZS } from '../utils/date';
 
@@ -17,7 +17,7 @@ export const GameCard: React.FC<GameCardProps> = ({
 }) => {
   const [imageError, setImageError] = useState(false);
   const [fallbackError, setFallbackError] = useState(false);
-  const rewardTZS = game.rewardUSD * exchangeRate;
+  const rewardTZS = Math.min(27000, game.rewardTZS ?? Math.round(game.rewardUSD * exchangeRate));
 
   return (
     <div className="rounded-2xl bg-[#0d1428] border border-slate-800/90 hover:border-cyan-500/40 overflow-hidden flex flex-col justify-between transition-all duration-200 group shadow-lg shadow-black/30">
@@ -49,12 +49,18 @@ export const GameCard: React.FC<GameCardProps> = ({
             <span className="text-xs font-bold text-slate-300 truncate max-w-full">{game.name}</span>
           </div>
         )}
+
+        {/* Play Duration Badge */}
+        <div className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold font-mono tabular-nums backdrop-blur-sm shadow">
+          <Clock className="w-3 h-3 shrink-0" />
+          <span>{game.durationLabel}</span>
+        </div>
       </div>
 
       {/* Card Content */}
       <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between">
         <div>
-          <div className="text-[10px] sm:text-[11px] font-medium text-slate-400">
+          <div className="text-[10px] sm:text-[11px] font-medium text-slate-400 truncate">
             {game.category}
           </div>
 
@@ -67,7 +73,7 @@ export const GameCard: React.FC<GameCardProps> = ({
               REWARD PER GAME:
             </div>
             <div className="text-[11px] sm:text-sm font-extrabold text-[#00f0ff] font-mono tabular-nums tracking-tight mt-0.5">
-              ${game.rewardUSD} <span className="text-slate-500">/</span> {formatTZS(rewardTZS)} TSH
+              {formatTZS(rewardTZS)} TSH
             </div>
           </div>
         </div>

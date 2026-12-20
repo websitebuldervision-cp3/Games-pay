@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { X, Clock } from 'lucide-react';
 import { Game } from '../types/game';
-import { formatTZS, formatUSD } from '../utils/date';
+import { formatTZS } from '../utils/date';
 import { REGISTRATION_URL, REGISTRATION_FEE_TZS } from '../data/games';
 
 interface GameDetailModalProps {
@@ -19,7 +19,7 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
 
   if (!game) return null;
 
-  const rewardTZS = game.rewardUSD * exchangeRate;
+  const rewardTZS = Math.min(27000, game.rewardTZS ?? Math.round(game.rewardUSD * exchangeRate));
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
@@ -65,9 +65,13 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#040714] via-transparent to-transparent pointer-events-none" />
           
-          <div className="absolute bottom-2 left-2.5">
+          <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-2">
             <span className="text-[10px] font-bold text-[#00f0ff] bg-[#030712]/90 px-2 py-0.5 rounded-md border border-cyan-500/30 uppercase tracking-wider">
               {game.category}
+            </span>
+            <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-amber-300 bg-[#030712]/90 px-2 py-0.5 rounded-md border border-amber-400/40 font-mono">
+              <Clock className="w-3 h-3" />
+              <span>{game.durationLabel}</span>
             </span>
           </div>
         </div>
@@ -80,8 +84,9 @@ export const GameDetailModal: React.FC<GameDetailModalProps> = ({
         {/* Short & Direct Notice Box */}
         <div className="p-3.5 rounded-xl bg-[#091124] border border-cyan-500/30 text-xs sm:text-sm text-slate-200 leading-relaxed mb-3.5 text-center">
           <p>
-            Ili kucheza game la <strong className="text-white">{game.name}</strong> na kulipwa{' '}
-            <strong className="text-[#00f0ff] font-bold">{formatUSD(game.rewardUSD)} ({formatTZS(rewardTZS)} TSH)</strong>, fungua account yako kwa ajili ya gaming.
+            Cheza game la <strong className="text-white">{game.name}</strong> kwa muda wa{' '}
+            <strong className="text-amber-300 font-mono">{game.durationLabel}</strong> ili kulipwa{' '}
+            <strong className="text-[#00f0ff] font-bold">{formatTZS(rewardTZS)} TSH</strong>. Fungua account yako kwa ajili ya gaming.
           </p>
           
           <div className="mt-2 pt-2 border-t border-slate-800 text-xs font-bold text-amber-300">

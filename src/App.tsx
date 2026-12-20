@@ -139,7 +139,7 @@ export default function App() {
         <section className="px-3.5 sm:px-6 max-w-5xl mx-auto pt-1 pb-4" aria-label="Orodha ya Magemu Rasmi ya TENO PLAY">
           <div className="flex items-center gap-2.5 mb-2.5">
             <h2 className="text-sm sm:text-base font-extrabold text-white whitespace-nowrap shrink-0">
-              Michezo ya Leo
+              Michezo ya Leo <span className="text-[#00f0ff] font-mono text-xs sm:text-sm">({displayedGames.length})</span>
             </h2>
 
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" role="tablist" aria-label="Chuja kwa kategoria">

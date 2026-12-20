@@ -153,7 +153,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWithdraw, bonusState }) => {
             NET PROFIT
           </div>
           <div className="text-xs sm:text-base font-extrabold text-white font-mono tabular-nums whitespace-nowrap">
-            TZS 0
+            TZS {formatTZS(bonusState.amountTZS)}
           </div>
         </div>
 
