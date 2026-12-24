@@ -166,7 +166,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWithdraw, bonusState }) => {
             <div className="text-xs sm:text-base font-extrabold text-white font-mono tabular-nums mt-0.5 whitespace-nowrap">
               TZS {formatTZS(bonusState.amountTZS)}
             </div>
-            <div className="text-[9px] sm:text-[11px] font-bold text-white/95 whitespace-nowrap">
+            <div className="mt-0.5 inline-flex items-center px-1.5 py-0.5 rounded-md bg-black/25 text-[9px] sm:text-[10px] font-extrabold text-white whitespace-nowrap">
               GB {bonusState.dataGB} · {bonusState.status}
             </div>
           </div>

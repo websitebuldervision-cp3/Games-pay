@@ -14,6 +14,7 @@ export const GameCard: React.FC<GameCardProps> = ({
   game,
   exchangeRate,
   onSelectGame,
+  index,
 }) => {
   const [imageError, setImageError] = useState(false);
   const [fallbackError, setFallbackError] = useState(false);
@@ -23,23 +24,24 @@ export const GameCard: React.FC<GameCardProps> = ({
     <div className="rounded-2xl bg-[#0d1428] border border-slate-800/90 hover:border-cyan-500/40 overflow-hidden flex flex-col justify-between transition-all duration-200 group shadow-lg shadow-black/30">
       
       {/* Edge-to-edge Cover Image */}
-      <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#080d1d]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#080d1d]">
         {!imageError ? (
           <img
             src={game.image}
             alt={`${game.name} — Cheza na Kulipwa ${game.category} Game Tanzania | TENO PLAY`}
             referrerPolicy="no-referrer"
             onError={() => setImageError(true)}
-            loading="lazy"
-            decoding="async"
+            loading="eager"
+            decoding="sync"
+            fetchPriority={index < 6 ? 'high' : 'auto'}
             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
           />
         ) : !fallbackError ? (
           <img
             src={game.image.replace('/images/', '/games/')}
             alt={game.name}
-            loading="lazy"
-            decoding="async"
+            loading="eager"
+            decoding="sync"
             onError={() => setFallbackError(true)}
             className="w-full h-full object-cover object-center"
           />
