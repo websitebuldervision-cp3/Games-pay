@@ -145,46 +145,47 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWithdraw, bonusState }) => {
       </h1>
 
       {/* 3. Equal-Size 3-Column Single-Row Summary Cards */}
-      <div className="grid grid-cols-3 items-stretch gap-2 sm:gap-3 max-w-3xl mx-auto mb-2">
+      <div className="grid grid-cols-3 items-stretch gap-2 sm:gap-3 max-w-3xl mx-auto mb-2.5">
         {/* 1. NET PROFIT Card */}
-        <div className="h-full min-w-0 rounded-[16px] bg-[linear-gradient(135deg,#00D084,#00A651)] py-2.5 px-1.5 sm:p-3.5 flex flex-col items-center justify-center gap-1 text-white shadow-md">
-          <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0" aria-hidden="true" />
-          <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-white whitespace-nowrap">
+        <div className="h-full min-w-0 rounded-[16px] bg-[linear-gradient(135deg,#00D084,#00A651)] py-2.5 px-1.5 sm:p-3.5 flex flex-col items-center justify-center gap-1 text-white shadow-[0_10px_28px_rgba(0,166,81,0.35),inset_0_1px_0_rgba(255,255,255,0.35)] border border-white/15">
+          <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0 drop-shadow" aria-hidden="true" />
+          <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 whitespace-nowrap">
             NET PROFIT
           </div>
-          <div className="text-xs sm:text-base font-extrabold text-white font-mono tabular-nums whitespace-nowrap">
+          <div className="text-xs sm:text-base font-black text-white font-mono tabular-nums whitespace-nowrap drop-shadow-sm">
             TZS {formatTZS(bonusState.amountTZS)}
           </div>
         </div>
 
         {/* 2. BALANCE Card */}
-        <div className="h-full min-w-0 rounded-[16px] bg-[linear-gradient(135deg,#00BFFF,#007BFF)] py-2.5 px-1.5 sm:p-3.5 flex flex-col items-center justify-between gap-1 text-white shadow-md">
+        <div className="h-full min-w-0 rounded-[16px] bg-[linear-gradient(135deg,#00BFFF,#007BFF)] py-2.5 px-1.5 sm:p-3.5 flex flex-col items-center justify-between gap-1.5 text-white shadow-[0_10px_30px_rgba(0,123,255,0.42),inset_0_1px_0_rgba(255,255,255,0.38)] border border-white/20">
           <div className="flex flex-col items-center">
-            <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-white whitespace-nowrap">
+            <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 whitespace-nowrap">
               BALANCE
             </div>
-            <div className="text-xs sm:text-base font-extrabold text-white font-mono tabular-nums mt-0.5 whitespace-nowrap">
+            <div className="text-xs sm:text-base font-black text-white font-mono tabular-nums mt-0.5 whitespace-nowrap drop-shadow-sm">
               TZS {formatTZS(bonusState.amountTZS)}
             </div>
-            <div className="mt-0.5 inline-flex items-center px-1.5 py-0.5 rounded-md bg-black/25 text-[9px] sm:text-[10px] font-extrabold text-white whitespace-nowrap">
+            <div className="mt-0.5 inline-flex items-center px-1.5 py-0.5 rounded-md bg-black/25 backdrop-blur-sm text-[9px] sm:text-[10px] font-extrabold text-white whitespace-nowrap border border-white/15">
               GB {bonusState.dataGB} · {bonusState.status}
             </div>
           </div>
           <button
+            type="button"
             onClick={onOpenWithdraw}
-            className="w-full py-1.5 px-2 rounded-lg bg-[#000000] hover:bg-neutral-900 text-white text-[10px] sm:text-xs font-bold text-center flex items-center justify-center transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+            className="toa-pesa-glow w-full py-1.5 sm:py-2 px-2 rounded-xl bg-[linear-gradient(135deg,#FFE066_0%,#FFB703_52%,#F59E0B_100%)] hover:brightness-105 text-[#0a0f1c] text-[10px] sm:text-xs font-black text-center flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer whitespace-nowrap border border-yellow-100/90 tracking-wide"
           >
-            Toa Pesa
+            <span>Toa Pesa</span>
           </button>
         </div>
 
         {/* 3. WITHDRAWAL Card */}
-        <div className="h-full min-w-0 rounded-[16px] bg-[linear-gradient(135deg,#FF9500,#FF3D00)] py-2.5 px-1.5 sm:p-3.5 flex flex-col items-center justify-center gap-1 text-white shadow-md">
-          <Download className="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0" aria-hidden="true" />
-          <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-white whitespace-nowrap">
+        <div className="h-full min-w-0 rounded-[16px] bg-[linear-gradient(135deg,#FF9500,#FF3D00)] py-2.5 px-1.5 sm:p-3.5 flex flex-col items-center justify-center gap-1 text-white shadow-[0_10px_28px_rgba(255,61,0,0.35),inset_0_1px_0_rgba(255,255,255,0.35)] border border-white/15">
+          <Download className="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0 drop-shadow" aria-hidden="true" />
+          <div className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-white/95 whitespace-nowrap">
             WITHDRAWAL
           </div>
-          <div className="text-xs sm:text-base font-extrabold text-white font-mono tabular-nums whitespace-nowrap">
+          <div className="text-xs sm:text-base font-black text-white font-mono tabular-nums whitespace-nowrap drop-shadow-sm">
             TZS 0
           </div>
         </div>

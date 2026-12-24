@@ -16,12 +16,12 @@ export const LivePayoutTicker: React.FC = () => {
   const tx = VERIFIED_TRANSACTIONS[currentIndex] || VERIFIED_TRANSACTIONS[0];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#030712]/95 border-t border-cyan-500/25 backdrop-blur-md px-3 py-2 text-xs text-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.8)]">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#070a1e]/92 border-t border-cyan-400/30 backdrop-blur-xl px-3 py-2 text-xs text-slate-200 shadow-[0_-8px_28px_rgba(0,0,0,0.75)]">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-hidden">
         
         <div className="flex items-center gap-2 truncate">
           {/* Neon Badge */}
-          <span className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-black text-emerald-400 bg-emerald-950/80 border border-emerald-500/50 px-2.5 py-0.5 rounded-full uppercase tracking-wider shrink-0 shadow-[0_0_10px_rgba(16,185,129,0.3)]">
+          <span className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-black text-emerald-300 bg-emerald-950/90 border border-emerald-400/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider shrink-0 shadow-[0_0_14px_rgba(16,185,129,0.45)]">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>LIVE PAYOUT</span>
           </span>
