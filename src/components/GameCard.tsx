@@ -55,6 +55,18 @@ export const GameCard: React.FC<GameCardProps> = ({
         {/* Realistic subtle vignette fading cover art smoothly into card body */}
         <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#13193a]/90 via-[#13193a]/25 to-transparent pointer-events-none" />
 
+        {/* Subtle Flagship Tag for top games */}
+        {index === 0 && (
+          <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-gradient-to-r from-[#ff007a] to-[#ff4d94] text-white text-[9px] font-black uppercase tracking-wider shadow-lg border border-white/25">
+            #1 TOP
+          </div>
+        )}
+        {index === 1 && (
+          <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-gradient-to-r from-[#00D084] to-[#00A651] text-white text-[9px] font-black uppercase tracking-wider shadow-lg border border-white/25">
+            #2 HOT
+          </div>
+        )}
+
         {/* Play Duration Badge */}
         <div className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#030712]/85 border border-amber-400/55 text-amber-300 text-[10px] font-extrabold font-mono tabular-nums backdrop-blur-md shadow-lg">
           <Clock className="w-3 h-3 shrink-0" />

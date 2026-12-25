@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MessageSquare, Send, User } from 'lucide-react';
+import { MessageSquare, Send, User, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface CommentItem {
   id: string;
@@ -219,6 +219,7 @@ function getDailyPresetComments(date: Date = new Date()): CommentItem[] {
 }
 
 export const CommentSection: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
   // Visitor's own comments stay strictly in local React state (session-only, never shared)
   const [userComments, setUserComments] = useState<CommentItem[]>([]);
   const [dailyComments, setDailyComments] = useState<CommentItem[]>(() =>
@@ -271,22 +272,34 @@ export const CommentSection: React.FC = () => {
 
   return (
     <section
-      className="px-3.5 sm:px-6 max-w-5xl mx-auto py-6 border-t border-slate-800/70"
+      className="px-3.5 sm:px-6 max-w-5xl mx-auto py-4"
       aria-label="Maoni"
     >
       <div className="max-w-xl mx-auto">
-        <div className="flex items-center gap-2 mb-3">
-          <MessageSquare className="w-4 h-4 text-[#00f0ff]" />
-          <h2 className="text-sm sm:text-base font-extrabold text-white">
-            Maoni ({visibleComments.length})
-          </h2>
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-b from-[#171d42] to-[#0e132d] hover:border-cyan-400/70 border border-white/15 text-white text-sm font-extrabold shadow-[0_8px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.12)] transition-all cursor-pointer active:scale-95 min-h-[42px]"
+          >
+            <MessageSquare className="w-4 h-4 text-[#00f0ff]" />
+            <span>Maoni</span>
+            {isOpen ? (
+              <ChevronUp className="w-4 h-4 text-slate-300" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-slate-300" />
+            )}
+          </button>
         </div>
 
-        {/* Comment Form */}
-        <form
-          onSubmit={handleSubmit}
-          className="rounded-2xl bg-[#0d1428] border border-slate-800/90 p-3.5 space-y-2.5"
-        >
+        {isOpen && (
+          <div className="mt-3 animate-in fade-in slide-in-from-top-2 duration-150">
+            {/* Comment Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-2xl bg-[#0d1428] border border-slate-800/90 p-3.5 space-y-2.5"
+            >
           <input
             type="text"
             value={name}
@@ -350,7 +363,9 @@ export const CommentSection: React.FC = () => {
               </p>
             </div>
           ))}
-        </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
